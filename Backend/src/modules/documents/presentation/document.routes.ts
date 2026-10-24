@@ -1,11 +1,11 @@
 import type { FastifyInstance } from "fastify";
 import { documentController } from "./document.container.js";
 
-import type {
-    IdParams,
-    ProjectIdParams,
-    TaskIdParams,
-    DocumentBody
+import {
+    type IdParams,
+    type ProjectIdParams,
+    type TaskIdParams,
+    DocumentController
 } from "./document.controller.js";
 
 import { authorize } from "../../../shared/authorization/authorization-container.js";
@@ -39,7 +39,7 @@ export async function documentRoutes(
         documentController.getByTaskId.bind(documentController)
     );
 
-    fastify.post<{ Body: DocumentBody }>(
+    fastify.post(
         "/",
         {
             preHandler: authorize(PermissionCode.DOCUMENT_CREATE)
@@ -54,4 +54,12 @@ export async function documentRoutes(
         },
         documentController.delete.bind(documentController)
     );
+
+    fastify.get<{ Params: IdParams }>(
+        "/:id/download",
+        {
+            preHandler: authorize(PermissionCode.DOCUMENT_READ)
+        },
+        documentController.download.bind(documentController)
+    )
 }

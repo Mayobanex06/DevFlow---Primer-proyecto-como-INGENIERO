@@ -109,7 +109,7 @@ export class TeamController {
 
         reply.status(200).send({
             data: users.map((user) => ({
-                id: user.name,
+                id: user.id,
                 authUserId: user.authUserId,
                 name: user.name,
                 roleId: user.roleId
@@ -152,7 +152,7 @@ export class TeamController {
             userId: params.userId
         })
 
-        reply.send(200).send({
+        reply.status(200).send({
             data: {
                 success: true
             },

@@ -1,6 +1,6 @@
 import { dirname, isAbsolute, relative, resolve, sep } from "node:path";
 import { FileStorage } from "../domain/file_storage.js";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile, unlink } from "node:fs/promises";
 
 export class LocalFileStorage implements FileStorage{
 
@@ -73,7 +73,10 @@ export class LocalFileStorage implements FileStorage{
     }
 
     async delete(path: string): Promise<void> {
-        return
+        
+        const resolvedPath = this.resolveStoragePath(path)
+
+        await unlink(resolvedPath)
     }
 
 }

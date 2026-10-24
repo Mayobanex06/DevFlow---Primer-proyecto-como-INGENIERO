@@ -8,6 +8,8 @@ const content = Buffer.from("Mi primer archivo en DevFlow")
 const storage = new LocalFileStorage("./storage")
 
 // storage.save(path, content)
-const archiveContent = await storage.read(path)
+// const archiveContent = await storage.read(path)
 
-console.log(archiveContent.toString("utf8"))
+// storage.delete(path)
+
+// console.log(archiveContent.toString("utf8"))
