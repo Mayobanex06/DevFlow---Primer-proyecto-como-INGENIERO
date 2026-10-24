@@ -1,3 +1,5 @@
+import { ValidationError } from "../../../shared/errors/validation-error.js"
+
 interface ClientProps {
     id?: number,
     name: string,
@@ -52,7 +54,10 @@ export class Client {
 
         if (normalized.length === 0){
             // TODO [ERRORS]: Replace with domain validation error.
-            throw new Error("Client name cannot be empty")
+            throw new ValidationError(
+                "CLIENT_NAME_REQUIRED",
+                "Client name cannot be empty"
+            )
         }
 
         return normalized
@@ -63,14 +68,20 @@ export class Client {
 
         if (normalized.length === 0) {
             // TODO [ERRORS]: Replace with domain validation error.
-            throw new Error("Client email cannot be empty")
+            throw new ValidationError(
+                "CLIENT_EMAIL_REQUIRED",
+                "Client email cannot be empty"
+            )
         }
 
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
         if (!emailRegex.test(normalized)) {
             // TODO [ERRORS]: Replace with domain validation error.
-            throw new Error("Invalid client email format")
+            throw new ValidationError(
+                "CLIENT_EMAIL_INVALID",
+                "Invalid client email format"
+            )
         }
 
         return normalized

@@ -1,4 +1,5 @@
 import { NotFoundError } from "../../../../shared/errors/not-found-error.js";
+import { ValidationError } from "../../../../shared/errors/validation-error.js";
 import { RoleCode } from "../../../authorization/domain/role.js";
 import { RoleRepository } from "../../../authorization/domain/role.repository.js";
 import { UserRepository } from "../../../users/domain/user.repository.js";
@@ -35,9 +36,10 @@ export class DefaultProjectManagerPolicy implements ProjectManagerPolicy {
 
         if (role.code !== RoleCode.PROJECT_MANAGER) {
             // TODO [ERRORS]: Replace with a validation error.
-            throw new Error(
+            throw new ValidationError(
+                "INVALID_PROJECT_MANAGER_ROLE",
                 "Selected user must have PROJECT_MANAGER role"
-            );
+            )
         }
     }
 }

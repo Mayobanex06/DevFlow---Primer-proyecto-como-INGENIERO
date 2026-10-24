@@ -1,6 +1,9 @@
 import type { FastifyInstance } from "fastify";
 import { NotFoundError } from "../errors/not-found-error.js";
 import { ConflictError } from "../errors/conflict-error.js";
+import { ValidationError } from "../errors/validation-error.js";
+import { UnauthorizedError } from "../errors/unauthorized-error.js";
+import { ForbiddenError } from "../errors/forbidden-error.js";
 
 export function configureErrorHandler(
     fastify: FastifyInstance
@@ -31,6 +34,45 @@ export function configureErrorHandler(
                     requestId: request.id
                 }
             })
+        }
+
+        if (error instanceof ValidationError) {
+            return reply.status(400).send({
+                error: {
+                    code: error.code,
+                    message: error.message,
+                    details: null
+                },
+                meta: {
+                    requestId: request.id
+                }
+            });
+        }
+
+        if (error instanceof ForbiddenError) {
+            return reply.status(403).send({
+                error: {
+                    code: error.code,
+                    message: error.message,
+                    details: null
+                },
+                meta: {
+                    requestId: request.id
+                }
+            });
+        }
+
+        if (error instanceof UnauthorizedError) {
+            return reply.status(401).send({
+                error: {
+                    code: error.code,
+                    message: error.message,
+                    details: null
+                },
+                meta: {
+                    requestId: request.id
+                }
+            });
         }
 
         request.log.error(error);

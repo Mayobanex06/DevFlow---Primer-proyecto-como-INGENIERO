@@ -54,7 +54,7 @@ export class LocalFileStorage implements FileStorage{
             recursive: true
         })
 
-        writeFile(
+        await writeFile(
             resolvedPath,
             content,
             { flag: "wx"}

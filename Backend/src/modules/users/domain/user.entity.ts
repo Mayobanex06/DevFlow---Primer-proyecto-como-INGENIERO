@@ -1,3 +1,5 @@
+import { ValidationError } from "../../../shared/errors/validation-error.js";
+
 interface UserProps {
     id?: number,
     authUserId: string,
@@ -75,7 +77,10 @@ export class User {
 
         if (normalized.length === 0){
             // TODO [ERRORS]: Replace with domain validation error.
-            throw new Error("User name cannot be empty")
+            throw new ValidationError(
+                "USER_NAME_REQUIRED",
+                "User name cannot be empty"
+            )
         }
 
         return normalized

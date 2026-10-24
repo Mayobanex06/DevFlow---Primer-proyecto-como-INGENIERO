@@ -1,3 +1,4 @@
+import { ForbiddenError } from "../../../../shared/errors/forbidden-error.js";
 import { NotFoundError } from "../../../../shared/errors/not-found-error.js";
 import { RoleCode } from "../../../authorization/domain/role.js";
 import { RoleRepository } from "../../../authorization/domain/role.repository.js";
@@ -60,8 +61,10 @@ export class ListTaskUseCase {
                 return this.taskRepository.findByClientId(user.clientId)
 
             default:
-                // TODO [ERRORS]: Replace with ForbiddenError.
-                throw new Error("User does not have access to tasks")
+                throw new ForbiddenError(
+                    "TASK_ACCESS_DENIED",
+                    "User does not have access to tasks"
+                )
         }
     }
 }

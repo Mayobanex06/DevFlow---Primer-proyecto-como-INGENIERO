@@ -1,4 +1,5 @@
 import { NotFoundError } from "../../../../shared/errors/not-found-error.js";
+import { ValidationError } from "../../../../shared/errors/validation-error.js";
 import { ActivityEntityType, ActivityType } from "../../../activities/domain/activities.entity.js";
 import { ActivityRecorder } from "../../../activities/domain/activity-recorder.js";
 import { Task } from "../../domain/task.entity.js";
@@ -31,8 +32,10 @@ export class UpdateTaskUseCase {
         }
 
         if (input.name === undefined && input.description === undefined) {
-            // TODO [ERRORS]: Replace with appropriate validation error.
-            throw new Error("No fields provided to update task")
+            throw new ValidationError(
+                "TASK_UPDATE_EMPTY",
+                "No fields provided to update task"
+            )
         }
 
         task.updateDetails({

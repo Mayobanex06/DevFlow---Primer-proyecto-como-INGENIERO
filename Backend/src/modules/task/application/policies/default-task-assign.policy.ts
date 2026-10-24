@@ -1,4 +1,6 @@
+import { ConflictError } from "../../../../shared/errors/conflict-error.js";
 import { NotFoundError } from "../../../../shared/errors/not-found-error.js";
+import { ValidationError } from "../../../../shared/errors/validation-error.js";
 import { RoleCode } from "../../../authorization/domain/role.js";
 import { RoleRepository } from "../../../authorization/domain/role.repository.js";
 import { ProjectRepository } from "../../../projects/domain/project.repository.js";
@@ -38,21 +40,30 @@ export class DefaultTaskAssignPolicy implements TaskAssignPolicy {
             case RoleCode.MANAGER:
             case RoleCode.PROJECT_MANAGER:
             case RoleCode.CLIENT:
-                // TODO [ERRORS]: Replace with appropriate assignment/domain error.
-                throw new Error("User cannot be assigned to tasks")
+
+                throw new ValidationError(
+                    "TASK_ASSIGNEE_ROLE_INVALID",
+                    "User cannot be assigned to tasks"
+                )
             
             case RoleCode.DESIGNER:
             case RoleCode.DEVELOPER:
             case RoleCode.QA:
                 const hasProject = await this.projectRepository.hasUserThroughTeam(projectId, user.id)
                 if (!hasProject){
-                    // TODO [ERRORS]: Replace with appropriate assignment/domain error.
-                    throw new Error("User cannot be assigned to tasks")
+    
+                    throw new ValidationError(
+                        "TASK_ASSIGNEE_NOT_IN_PROJECT",
+                        "User cannot be assigned to tasks"
+                    )
                 } return;
             
             default:
-                // TODO [ERRORS]: Replace with appropriate assignment/domain error.
-                throw new Error("User cannot be assigned to tasks")
+
+                throw new ValidationError(
+                    "TASK_ASSIGNEE_ROLE_INVALID",
+                    "User cannot be assigned to tasks"
+                )
 
         }
 

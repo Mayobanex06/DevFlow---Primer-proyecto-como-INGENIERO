@@ -1,3 +1,5 @@
+import { ValidationError } from "../../../shared/errors/validation-error.js"
+
 interface TeamProps {
     id?: number,
     name: string,
@@ -59,8 +61,10 @@ export class Team {
             const name = details.name.trim()
 
             if (name.length === 0) {
-                // TODO [ERRORS]: Replace with domain validation error.
-                throw new Error("Team name cannot be empty")
+                throw new ValidationError(
+                    "TEAM_NAME_REQUIRED",
+                    "Team name cannot be empty"
+                )
             }
 
             this.props.name = name

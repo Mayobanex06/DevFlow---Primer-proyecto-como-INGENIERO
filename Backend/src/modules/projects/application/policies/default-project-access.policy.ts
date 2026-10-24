@@ -1,3 +1,4 @@
+import { ForbiddenError } from "../../../../shared/errors/forbidden-error.js";
 import { NotFoundError } from "../../../../shared/errors/not-found-error.js";
 import { RoleCode } from "../../../authorization/domain/role.js";
 import { RoleRepository } from "../../../authorization/domain/role.repository.js";
@@ -41,8 +42,10 @@ export class DefaultProjectAccessPolicy implements ProjectAccessPolicy {
             
             case RoleCode.PROJECT_MANAGER:
                 if (project.projectManagerId !== user.id){
-                    // TODO [ERRORS]: Replace with ForbiddenError.
-                    throw new Error("User does not have access to this project");
+                    throw new ForbiddenError(
+                        "PROJECT_ACCESS_DENIED",
+                        "User does not have access to this project"
+                    )
                 } return;
             
             case RoleCode.DESIGNER:
@@ -50,19 +53,25 @@ export class DefaultProjectAccessPolicy implements ProjectAccessPolicy {
             case RoleCode.QA:
                 const hasAssignedTeamToProject = await this.projectRepository.hasUserThroughTeam(project.id, userId)
                 if (!hasAssignedTeamToProject){
-                    // TODO [ERRORS]: Replace with ForbiddenError.
-                    throw new Error("User does not have access to this project");
+                    throw new ForbiddenError(
+                        "PROJECT_ACCESS_DENIED",
+                        "User does not have access to this project"
+                    )
                 } return;
             
             case RoleCode.CLIENT:
                 if (project.clientId !== user.clientId){
-                    // TODO [ERRORS]: Replace with ForbiddenError.
-                    throw new Error("User does not have access to this project");
+                    throw new ForbiddenError(
+                        "PROJECT_ACCESS_DENIED",
+                        "User does not have access to this project"
+                    )
                 } return;
             
             default:
-                // TODO [ERRORS]: Replace with ForbiddenError.
-                throw new Error("User does not have access to this project");
+                throw new ForbiddenError(
+                    "PROJECT_ACCESS_DENIED",
+                    "User does not have access to this project"
+                )
         }
     }
 }

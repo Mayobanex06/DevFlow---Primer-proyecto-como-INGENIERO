@@ -1,3 +1,5 @@
+import { ConflictError } from "../../../shared/errors/conflict-error.js";
+
 interface TaskProps {
     id?: number;
     name: string;
@@ -98,7 +100,8 @@ export class Task {
     assignTo(userId: number) {
         if (this.props.assignedUserId === userId) {
             // TODO [ERRORS]: Replace with appropriate conflict/domain error.
-            throw new Error(
+            throw new ConflictError(
+                "TASK_ALREADY_ASSIGNED",
                 "Task is already assigned to this user"
             )
         }

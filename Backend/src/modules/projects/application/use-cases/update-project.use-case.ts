@@ -1,4 +1,5 @@
 import { NotFoundError } from "../../../../shared/errors/not-found-error.js"
+import { ValidationError } from "../../../../shared/errors/validation-error.js"
 import { ActivityEntityType, ActivityType } from "../../../activities/domain/activities.entity.js"
 import { ActivityRecorder } from "../../../activities/domain/activity-recorder.js"
 import { ClientRepository } from "../../../clients/domain/client.repository.js"
@@ -38,8 +39,8 @@ export class UpdateProjectUseCase {
             input.description === undefined &&
             input.clientId === undefined
         ) {
-            // TODO [ERRORS]: Replace with validation error.
-            throw new Error(
+            throw new ValidationError(
+                "PROJECT_UPDATE_EMPTY",
                 "No fields provided to update project"
             )
 

@@ -1,4 +1,5 @@
 import { NotFoundError } from "../../../shared/errors/not-found-error.js";
+import { ValidationError } from "../../../shared/errors/validation-error.js";
 import { Client } from "../domain/client.entity.js";
 import { ClientRepository } from "../domain/client.repository.js";
 
@@ -30,7 +31,10 @@ export class UpdateClientUseCase {
             input.phone === undefined
         ) {
             // TODO [ERRORS]: Replace with ValidationError.
-            throw new Error("At least one field must be provided")
+            throw new ValidationError(
+                "CLIENT_UPDATE_EMPTY",
+                "At least one field must be provided"
+            )
         }
 
         client.updateDetails({

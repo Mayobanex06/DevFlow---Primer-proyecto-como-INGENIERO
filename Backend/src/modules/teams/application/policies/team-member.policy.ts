@@ -1,4 +1,5 @@
 import { NotFoundError } from "../../../../shared/errors/not-found-error.js";
+import { ValidationError } from "../../../../shared/errors/validation-error.js";
 import { RoleCode } from "../../../authorization/domain/role.js";
 import { RoleRepository } from "../../../authorization/domain/role.repository.js";
 import { UserRepository } from "../../../users/domain/user.repository.js";
@@ -37,8 +38,10 @@ export class DefaultTeamMemberPolicy implements TeamMemberPolicy {
             case RoleCode.MANAGER:
             case RoleCode.PROJECT_MANAGER:
             case RoleCode.CLIENT:
-                // TODO [ERRORS]: Replace with appropriate domain error.
-                throw new Error("User role is not allowed to join a team");
+                throw new ValidationError(
+                    "TEAM_MEMBER_ROLE_INVALID",
+                    "User role is not allowed to join a team"
+                );
             
             case RoleCode.DESIGNER:
             case RoleCode.DEVELOPER:
@@ -46,8 +49,10 @@ export class DefaultTeamMemberPolicy implements TeamMemberPolicy {
                 return
 
             default:
-                // TODO [ERRORS]: Replace with appropriate domain error.
-                throw new Error("User role is not allowed to join a team");
+                throw new ValidationError(
+                    "TEAM_MEMBER_ROLE_INVALID",
+                    "User role is not allowed to join a team"
+                );
         }
     }
 

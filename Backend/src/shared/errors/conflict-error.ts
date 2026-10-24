@@ -1,4 +1,4 @@
-export class ConflictError extends Error{
+export class ConflictError extends Error {
     constructor(
         public readonly code: string,
         message: string

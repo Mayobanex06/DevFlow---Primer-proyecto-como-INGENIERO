@@ -1,3 +1,4 @@
+import { ConflictError } from "../../../shared/errors/conflict-error.js";
 
 export enum ProjectState {
     CANCELLED = 0,
@@ -96,18 +97,22 @@ export class Project {
     changeState(newState: ProjectState){
 
         if (this.props.state === newState) {
-            // TODO [ERRORS]: Replace with invalid state transition error.
-            throw new Error("Project is already in the requested state");
+            throw new ConflictError(
+                "PROJECT_STATE_UNCHANGED",
+                "Project is already in the requested state"
+            );
         }
 
         if (this.props.state === ProjectState.CANCELLED || this.props.state === ProjectState.COMPLETED){
-            // TODO [ERRORS]: Replace with invalid state transition error.
-            throw new Error("Cannot change the state of a finished project");
+            throw new ConflictError(
+                "PROJECT_STATE_UNCHANGED",
+                "Cannot change the state of a finished project"
+            );
         }
 
         if (this.props.state === ProjectState.PAUSED && newState === ProjectState.COMPLETED){
-            // TODO [ERRORS]: Replace with invalid state transition error.
-            throw new Error(
+            throw new ConflictError(
+                "PROJECT_STATE_UNCHANGED",
                 "A paused project cannot be completed"
             );
         }

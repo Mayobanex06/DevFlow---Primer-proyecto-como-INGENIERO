@@ -1,4 +1,5 @@
 import { NotFoundError } from "../../../../shared/errors/not-found-error.js"
+import { ValidationError } from "../../../../shared/errors/validation-error.js"
 import { ActivityType } from "../../../activities/domain/activities.entity.js"
 import { ActivityRecorder } from "../../../activities/domain/activity-recorder.js"
 import { TeamRepository } from "../../domain/team.repository.js"
@@ -28,7 +29,10 @@ export class UpdateTeamUseCase {
 
         if (input.name === undefined && input.description === undefined){
             // TODO [ERRORS]: Replace with validation error.
-            throw new Error("No fields provided to update team")
+            throw new ValidationError(
+                "TEAM_UPDATE_EMPTY",
+                "No fields provided to update team"
+            )
         }
 
         team.updateDetails({
