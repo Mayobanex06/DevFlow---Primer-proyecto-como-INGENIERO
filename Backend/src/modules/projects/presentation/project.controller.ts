@@ -140,19 +140,6 @@ export class ProjectController {
             userId: request.user.id
         })
 
-        if (!project){
-            return reply.status(404).send({
-                error: {
-                    "code": "PROJECT_NOT_FOUND",
-                    "message": "Project not found",
-                    "details": null
-                },
-                meta: {
-                    requestId: request.id
-                }
-            })
-        }
-
         return reply.status(200).send({
             data: {
                 id: project.id,

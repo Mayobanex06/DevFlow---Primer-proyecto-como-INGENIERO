@@ -99,7 +99,6 @@ export class Task {
 
     assignTo(userId: number) {
         if (this.props.assignedUserId === userId) {
-            // TODO [ERRORS]: Replace with appropriate conflict/domain error.
             throw new ConflictError(
                 "TASK_ALREADY_ASSIGNED",
                 "Task is already assigned to this user"

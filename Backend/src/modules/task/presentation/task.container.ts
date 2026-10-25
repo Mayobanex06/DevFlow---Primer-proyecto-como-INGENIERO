@@ -55,20 +55,27 @@ const listAllAssignedUseCase = new ListAssignedTaskUseCase(
 const createTaskUseCase = new CreateTaskUseCase(
     taskRepository,
     projectRepository,
+    projectAccessPolicy,
     taskAssignPolicy,
     activityRecorder
 )
 const updateTaskUseCase = new UpdateTaskUseCase(
     taskRepository,
+    projectRepository,
+    projectAccessPolicy,
     activityRecorder
 )
 const assignTaskUseCase = new AssignTaskUseCase(
     taskRepository,
     taskAssignPolicy,
+    projectRepository,
+    projectAccessPolicy,
     activityRecorder
 )
 const completeTaskUseCase = new CompleteTaskUseCase(
     taskRepository,
+    projectRepository,
+    projectAccessPolicy,
     activityRecorder
 )
 

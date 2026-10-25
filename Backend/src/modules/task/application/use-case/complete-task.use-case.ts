@@ -1,6 +1,8 @@
 import { NotFoundError } from "../../../../shared/errors/not-found-error.js"
 import { ActivityEntityType, ActivityType } from "../../../activities/domain/activities.entity.js"
 import { ActivityRecorder } from "../../../activities/domain/activity-recorder.js"
+import { ProjectAccessPolicy } from "../../../projects/domain/project.policy.js"
+import { ProjectRepository } from "../../../projects/domain/project.repository.js"
 import { TaskRepository } from "../../domain/task.repository.js"
 
 
@@ -12,6 +14,8 @@ interface CompleteTaskInput {
 export class CompleteTaskUseCase {
     constructor(
         private taskRepository: TaskRepository,
+        private projectRepository: ProjectRepository,
+        private projectAccessPolicy: ProjectAccessPolicy,
         private activityRecorder: ActivityRecorder
     ){}
 
@@ -25,6 +29,17 @@ export class CompleteTaskUseCase {
                 "Task not found"
             )
         }
+
+        const project = await this.projectRepository.findById(task.projectId)
+
+        if (!project){
+            throw new NotFoundError(
+                "PROJECT_NOT_FOUND",
+                "Project not found"
+            )
+        }
+
+        await this.projectAccessPolicy.ensureCanAccess(project, input.userId)
 
         task.complete()
 

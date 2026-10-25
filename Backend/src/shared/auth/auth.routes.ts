@@ -4,6 +4,7 @@ import { baseUrl, cookieSecret } from "./auth-config.js";
 
 const allowedPaths =  [
         "sign-in/email",
+        "sign-up/email",
         "sign-out",
         "get-session"
     ]

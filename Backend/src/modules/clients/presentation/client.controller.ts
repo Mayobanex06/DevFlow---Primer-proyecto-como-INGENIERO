@@ -22,20 +22,6 @@ export class ClientController {
             id: id
         })
 
-        if (!client){
-            return reply.status(404).send({
-                error: {
-                    "code": "CLIENT_NOT_FOUND",
-                    "message": "Client not found",
-                    "details": null
-                },
-
-                meta: {
-                    requestId: request.id
-                }
-            })
-        }
-
         return reply.status(200).send({
             data: {
                 id: client.id,

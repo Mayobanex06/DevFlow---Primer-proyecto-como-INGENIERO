@@ -32,7 +32,7 @@ export async function projectRoutes(
     );
 
     fastify.get<{ Params: ProjectParams }>(
-        "/:id/teams",
+        "/:projectId/teams",
         {
             preHandler: authorize(PermissionCode.PROJECT_READ)
         },

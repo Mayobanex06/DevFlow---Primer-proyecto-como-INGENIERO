@@ -17,14 +17,14 @@ export class PostgresTaskRepository implements TaskRepository {
     
     private toDomain(row: TaskRow): Task {
             return Task.restore({
-                id: row.id,
+                id: Number(row.id),
                 name: row.name,
                 description: row.description,
                 createdAt: row.created_at,
                 updateAt: row.updated_at,
                 completedAt: row.completed_at,
-                projectId: row.project_id,
-                assignedUserId: row.assigned_user_id
+                projectId: Number(row.project_id),
+                assignedUserId: Number(row.assigned_user_id)
             })
         }
 

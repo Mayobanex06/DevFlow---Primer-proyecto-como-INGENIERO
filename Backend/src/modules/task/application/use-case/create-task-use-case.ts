@@ -1,6 +1,7 @@
 import { NotFoundError } from "../../../../shared/errors/not-found-error.js";
 import { ActivityEntityType, ActivityType } from "../../../activities/domain/activities.entity.js";
 import { ActivityRecorder } from "../../../activities/domain/activity-recorder.js";
+import { ProjectAccessPolicy } from "../../../projects/domain/project.policy.js";
 import { ProjectRepository } from "../../../projects/domain/project.repository.js";
 import { Task } from "../../domain/task.entity.js";
 import { TaskAssignPolicy } from "../../domain/task.policy.js";
@@ -20,6 +21,7 @@ export class CreateTaskUseCase {
     constructor(
         private taskRepository: TaskRepository,
         private projectRepository: ProjectRepository,
+        private projectAccessPolicy: ProjectAccessPolicy,
         private taskAssignPolicy: TaskAssignPolicy,
         private activityRecorder: ActivityRecorder
     ) { }
@@ -35,6 +37,8 @@ export class CreateTaskUseCase {
                 "Project not found"
             )
         }
+
+        await this.projectAccessPolicy.ensureCanAccess(project, input.userId)
         
         await this.taskAssignPolicy.ensureValid(input.projectId, input.assignedUserId)
 
