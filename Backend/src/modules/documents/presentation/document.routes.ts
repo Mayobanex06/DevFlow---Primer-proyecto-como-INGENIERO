@@ -10,6 +10,7 @@ import {
 
 import { authorize } from "../../../shared/authorization/authorization-container.js";
 import { PermissionCode } from "../../authorization/domain/permission.js";
+import { idParamsSchema } from "../../../shared/http/schemas/params.schemas.js";
 
 export async function documentRoutes(
     fastify: FastifyInstance
@@ -18,6 +19,9 @@ export async function documentRoutes(
     fastify.get<{ Params: IdParams }>(
         "/:id",
         {
+            schema: {
+                params: idParamsSchema("id")
+            },
             preHandler: authorize(PermissionCode.DOCUMENT_READ)
         },
         documentController.get.bind(documentController)
@@ -26,6 +30,9 @@ export async function documentRoutes(
     fastify.get<{ Params: ProjectIdParams }>(
         "/:projectId/project",
         {
+            schema: {
+                params: idParamsSchema("projectId")
+            },
             preHandler: authorize(PermissionCode.DOCUMENT_READ)
         },
         documentController.getByProjectId.bind(documentController)
@@ -34,6 +41,9 @@ export async function documentRoutes(
     fastify.get<{ Params: TaskIdParams }>(
         "/:taskId/task",
         {
+            schema: {
+                params: idParamsSchema("taskId")
+            },
             preHandler: authorize(PermissionCode.DOCUMENT_READ)
         },
         documentController.getByTaskId.bind(documentController)
@@ -50,6 +60,9 @@ export async function documentRoutes(
     fastify.delete<{ Params: IdParams }>(
         "/:id/delete",
         {
+            schema: {
+                params: idParamsSchema("id")
+            },
             preHandler: authorize(PermissionCode.DOCUMENT_DELETE)
         },
         documentController.delete.bind(documentController)
@@ -58,6 +71,9 @@ export async function documentRoutes(
     fastify.get<{ Params: IdParams }>(
         "/:id/download",
         {
+            schema: {
+                params: idParamsSchema("id")
+            },
             preHandler: authorize(PermissionCode.DOCUMENT_READ)
         },
         documentController.download.bind(documentController)

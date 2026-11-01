@@ -75,6 +75,24 @@ export function configureErrorHandler(
             });
         }
 
+        if (
+            typeof error === "object" &&
+            error !== null &&
+            "validation" in error &&
+            Array.isArray(error.validation)
+        ) {
+            return reply.status(400).send({
+                error: {
+                    code: "VALIDATION_ERROR",
+                    message: "Invalid request parameters",
+                    details: error.validation
+                },
+                meta: {
+                    requestId: request.id
+                }
+            });
+        }
+
         request.log.error(error);
 
         return reply.status(500).send({

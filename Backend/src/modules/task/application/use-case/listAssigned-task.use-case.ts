@@ -9,9 +9,10 @@ interface ListAssignedTaskInput {
 }
 
 export class ListAssignedTaskUseCase {
-    constructor(private taskRepository: TaskRepository,
+    constructor(
+        private taskRepository: TaskRepository,
         private userRepository: UserRepository
-    ) { }
+    ) {}
 
     async execute(input: ListAssignedTaskInput): Promise<Task[]> {
         const user = await this.userRepository.findById(

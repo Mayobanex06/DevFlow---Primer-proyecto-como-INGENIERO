@@ -9,6 +9,7 @@ import type {
 
 import { authorize } from "../../../shared/authorization/authorization-container.js";
 import { PermissionCode } from "../../authorization/domain/permission.js";
+import { idParamsSchema, uuidParamsSchema } from "../../../shared/http/schemas/params.schemas.js";
 
 export async function userRoutes(
     fastify: FastifyInstance
@@ -25,6 +26,9 @@ export async function userRoutes(
     fastify.get<{ Params: UserIdParams }>(
         "/:id",
         {
+            schema: {
+                params: idParamsSchema("id")
+            },
             preHandler: authorize(PermissionCode.USER_READ)
         },
         userController.get.bind(userController)
@@ -45,6 +49,9 @@ export async function userRoutes(
     fastify.get<{ Params: UserAuthIdParams }>(
         "/auth/:authUserId",
         {
+            schema: {
+                params: uuidParamsSchema("authUserId")
+            },
             preHandler: authorize(PermissionCode.USER_READ)
         },
         userController.getByAuthUserId.bind(userController)

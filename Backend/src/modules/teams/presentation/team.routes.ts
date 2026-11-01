@@ -10,6 +10,7 @@ import type {
 
 import { authorize } from "../../../shared/authorization/authorization-container.js";
 import { PermissionCode } from "../../authorization/domain/permission.js";
+import { idParamsSchema } from "../../../shared/http/schemas/params.schemas.js";
 
 export async function teamRoutes(
     fastify: FastifyInstance
@@ -26,6 +27,9 @@ export async function teamRoutes(
     fastify.get<{ Params: IdParams }>(
         "/:id",
         {
+            schema: {
+                params: idParamsSchema("id")
+            },
             preHandler: authorize(PermissionCode.TEAM_READ)
         },
         teamController.get.bind(teamController)
@@ -34,6 +38,9 @@ export async function teamRoutes(
     fastify.get<{ Params: TeamIdParams }>(
         "/:teamId/members",
         {
+            schema: {
+                params: idParamsSchema("teamId")
+            },
             preHandler: authorize(PermissionCode.TEAM_READ)
         },
         teamController.listAllTeamMembers.bind(teamController)
@@ -50,6 +57,9 @@ export async function teamRoutes(
     fastify.delete<{ Params: TeamUserIdParams }>(
         "/:teamId/members/:userId",
         {
+            schema: {
+                params: idParamsSchema("teamId", "userId")
+            },
             preHandler: authorize(PermissionCode.TEAM_REMOVE_MEMBER)
         },
         teamController.removeMemberFromTeam.bind(teamController)
@@ -58,6 +68,9 @@ export async function teamRoutes(
     fastify.post<{ Params: TeamUserIdParams }>(
         "/:teamId/members/:userId",
         {
+            schema: {
+                params: idParamsSchema("teamId", "userId")
+            },
             preHandler: authorize(PermissionCode.TEAM_ADD_MEMBER)
         },
         teamController.addMemberToTeam.bind(teamController)

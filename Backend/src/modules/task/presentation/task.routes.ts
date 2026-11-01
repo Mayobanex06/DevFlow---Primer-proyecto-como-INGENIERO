@@ -10,6 +10,7 @@ import type {
 
 import { authorize } from "../../../shared/authorization/authorization-container.js";
 import { PermissionCode } from "../../authorization/domain/permission.js";
+import { idParamsSchema } from "../../../shared/http/schemas/params.schemas.js";
 
 export async function taskRoutes(fastify: FastifyInstance) {
 
@@ -24,6 +25,9 @@ export async function taskRoutes(fastify: FastifyInstance) {
     fastify.get<{ Params: IdParams }>(
         "/:id",
         {
+            schema: {
+                params: idParamsSchema("id")
+            },
             preHandler: authorize(PermissionCode.TASK_READ)
         },
         taskController.get.bind(taskController)
@@ -32,6 +36,9 @@ export async function taskRoutes(fastify: FastifyInstance) {
     fastify.get<{ Params: UserIdParams }>(
         "/:userId/assigned",
         {
+            schema: {
+                params: idParamsSchema("userId")
+            },
             preHandler: authorize(PermissionCode.TASK_READ)
         },
         taskController.listAssigned.bind(taskController)
@@ -51,6 +58,9 @@ export async function taskRoutes(fastify: FastifyInstance) {
     }>(
         "/:id",
         {
+            schema: {
+                params: idParamsSchema("id")
+            },
             preHandler: authorize(PermissionCode.TASK_UPDATE)
         },
         taskController.update.bind(taskController)
@@ -59,6 +69,9 @@ export async function taskRoutes(fastify: FastifyInstance) {
     fastify.patch<{ Params: AssignTaskParams }>(
         "/:taskId/assign/:userId",
         {
+            schema: {
+                params: idParamsSchema("taskId", "userId")
+            },
             preHandler: authorize(PermissionCode.TASK_ASSIGN)
         },
         taskController.assignTask.bind(taskController)
@@ -67,6 +80,9 @@ export async function taskRoutes(fastify: FastifyInstance) {
     fastify.patch<{ Params: IdParams }>(
         "/:id/complete",
         {
+            schema: {
+                params: idParamsSchema("id")
+            },
             preHandler: authorize(PermissionCode.TASK_CHANGE_STATE)
         },
         taskController.complete.bind(taskController)

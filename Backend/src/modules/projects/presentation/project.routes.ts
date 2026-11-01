@@ -10,6 +10,7 @@ import type {
 
 import { authorize } from "../../../shared/authorization/authorization-container.js";
 import { PermissionCode } from "../../authorization/domain/permission.js";
+import { idParamsSchema } from "../../../shared/http/schemas/params.schemas.js";
 
 export async function projectRoutes(
     fastify: FastifyInstance
@@ -24,8 +25,11 @@ export async function projectRoutes(
     );
 
     fastify.get<{ Params: ProjectParams }>(
-        "/:id",
+        "/:projectId",
         {
+            schema: {
+                params: idParamsSchema("projectId")
+            },
             preHandler: authorize(PermissionCode.PROJECT_READ)
         },
         projectController.get.bind(projectController)
@@ -34,6 +38,9 @@ export async function projectRoutes(
     fastify.get<{ Params: ProjectParams }>(
         "/:projectId/teams",
         {
+            schema: {
+                params: idParamsSchema("projectId")
+            },
             preHandler: authorize(PermissionCode.PROJECT_READ)
         },
         projectController.listAllTeams.bind(projectController)
@@ -50,6 +57,9 @@ export async function projectRoutes(
     fastify.post<{ Params: ProjectTeamParams }>(
         "/:projectId/team/:teamId",
         {
+            schema: {
+                params: idParamsSchema("projectId", "teamId")
+            },
             preHandler: authorize(PermissionCode.PROJECT_ADD_TEAM)
         },
         projectController.addTeam.bind(projectController)
@@ -59,8 +69,11 @@ export async function projectRoutes(
         Params: ProjectParams,
         Body: UpdateProjectBody
     }>(
-        "/:id",
+        "/:projectId",
         {
+            schema: {
+                params: idParamsSchema("projectId")
+            },
             preHandler: authorize(PermissionCode.PROJECT_UPDATE)
         },
         projectController.update.bind(projectController)
@@ -69,6 +82,9 @@ export async function projectRoutes(
     fastify.delete<{ Params: ProjectTeamParams }>(
         "/:projectId/team/:teamId",
         {
+            schema: {
+                params: idParamsSchema("projectId", "teamId")
+            },
             preHandler: authorize(PermissionCode.PROJECT_REMOVE_TEAM)
         },
         projectController.removeTeam.bind(projectController)
