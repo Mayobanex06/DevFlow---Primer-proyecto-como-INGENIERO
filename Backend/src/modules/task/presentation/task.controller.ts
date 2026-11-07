@@ -21,11 +21,17 @@ export interface AssignTaskParams {
     userId: number
 }
 
-export interface TaskBody {
+export interface CreateTaskBody {
     name: string;
     description: string | null;
     projectId: number;
     assignedUserId: number;
+}
+
+export interface UpdateTaskBody {
+    name?: string;
+    description?: string | null;
+    projectId?: number;
 }
 
 export class TaskController {
@@ -113,7 +119,7 @@ export class TaskController {
     }
 
     async create(request: FastifyRequest<{
-        Body: TaskBody
+        Body: CreateTaskBody
     }>, reply: FastifyReply){
 
         const body = request.body
@@ -143,7 +149,7 @@ export class TaskController {
 
     async update(request: FastifyRequest<{
         Params: IdParams
-        Body: TaskBody
+        Body: UpdateTaskBody
     }>, reply: FastifyReply){
 
         const id = request.params.id

@@ -5,12 +5,15 @@ import type {
     IdParams,
     UserIdParams,
     AssignTaskParams,
-    TaskBody
+    CreateTaskBody,
+    UpdateTaskBody
 } from "./task.controller.js";
 
 import { authorize } from "../../../shared/authorization/authorization-container.js";
 import { PermissionCode } from "../../authorization/domain/permission.js";
 import { idParamsSchema } from "../../../shared/http/schemas/params.schemas.js";
+import { createTaskBodySchema } from "./schemas/create-task.schema.js";
+import { updateTaskBodySchema } from "./schemas/update-task.schema.js";
 
 export async function taskRoutes(fastify: FastifyInstance) {
 
@@ -44,9 +47,12 @@ export async function taskRoutes(fastify: FastifyInstance) {
         taskController.listAssigned.bind(taskController)
     );
 
-    fastify.post<{ Body: TaskBody }>(
+    fastify.post<{ Body: CreateTaskBody }>(
         "/",
         {
+            schema: {
+                body: createTaskBodySchema
+            },
             preHandler: authorize(PermissionCode.TASK_CREATE)
         },
         taskController.create.bind(taskController)
@@ -54,12 +60,13 @@ export async function taskRoutes(fastify: FastifyInstance) {
 
     fastify.patch<{
         Params: IdParams,
-        Body: TaskBody
+        Body: UpdateTaskBody
     }>(
         "/:id",
         {
             schema: {
-                params: idParamsSchema("id")
+                params: idParamsSchema("id"),
+                body: updateTaskBodySchema
             },
             preHandler: authorize(PermissionCode.TASK_UPDATE)
         },

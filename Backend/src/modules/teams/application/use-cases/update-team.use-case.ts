@@ -28,7 +28,6 @@ export class UpdateTeamUseCase {
         }
 
         if (input.name === undefined && input.description === undefined){
-            // TODO [ERRORS]: Replace with validation error.
             throw new ValidationError(
                 "TEAM_UPDATE_EMPTY",
                 "No fields provided to update team"

@@ -11,6 +11,7 @@ import type {
 import { authorize } from "../../../shared/authorization/authorization-container.js";
 import { PermissionCode } from "../../authorization/domain/permission.js";
 import { idParamsSchema } from "../../../shared/http/schemas/params.schemas.js";
+import { createTeamBodySchema } from "./schemas/create-team.schema.js";
 
 export async function teamRoutes(
     fastify: FastifyInstance
@@ -49,6 +50,9 @@ export async function teamRoutes(
     fastify.post<{ Body: CreateTeamBody }>(
         "/",
         {
+            schema: {
+                body: createTeamBodySchema
+            },
             preHandler: authorize(PermissionCode.TEAM_CREATE)
         },
         teamController.create.bind(teamController)

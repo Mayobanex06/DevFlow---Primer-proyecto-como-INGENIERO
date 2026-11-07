@@ -11,6 +11,8 @@ import type {
 import { authorize } from "../../../shared/authorization/authorization-container.js";
 import { PermissionCode } from "../../authorization/domain/permission.js";
 import { idParamsSchema } from "../../../shared/http/schemas/params.schemas.js";
+import { createProjectBodySchema } from "./schemas/create-project.schema.js";
+import { updateProjectBodySchema } from "./schemas/update-project.squema.js";
 
 export async function projectRoutes(
     fastify: FastifyInstance
@@ -49,6 +51,9 @@ export async function projectRoutes(
     fastify.post<{ Body: CreateProjectBody }>(
         "/",
         {
+            schema: {
+                body: createProjectBodySchema
+            },
             preHandler: authorize(PermissionCode.PROJECT_CREATE)
         },
         projectController.create.bind(projectController)
@@ -72,7 +77,8 @@ export async function projectRoutes(
         "/:projectId",
         {
             schema: {
-                params: idParamsSchema("projectId")
+                params: idParamsSchema("projectId"),
+                body: updateProjectBodySchema
             },
             preHandler: authorize(PermissionCode.PROJECT_UPDATE)
         },

@@ -12,6 +12,7 @@ import { DefaultTeamMemberPolicy } from "../application/policies/team-member.pol
 import { PostgresRoleRepository } from "../../authorization/infrastructure/postgres-role.repository.js";
 import { RecordActivityUseCase } from "../../activities/application/record-activity.use-case.js";
 import { PostgresActivityRepository } from "../../activities/infrastructure/postgres-activity.repository.js";
+import { UpdateTeamUseCase } from "../application/use-cases/update-team.use-case.js";
 
 const teamRepository = new PostgresTeamRepository()
 const userRepository = new PostgresUserRepository()
@@ -37,9 +38,12 @@ const addMemberToTeamUseCase = new AddMemberToTeamUseCase(
     teamMemberPolicy,
     activityRecorder
 )
-const removeMemberFromTeam = new RemoveMemberFromTeamUseCase(
+const removeMemberFromTeamUseCase = new RemoveMemberFromTeamUseCase(
     teamRepository,
     userRepository
+)
+const updateTeamUseCase = new UpdateTeamUseCase(
+    teamRepository
 )
 
 export const teamController = new TeamController(
@@ -49,5 +53,5 @@ export const teamController = new TeamController(
     listAllMembersTeamUseCase,
     hasMemberTeamUseCase,
     addMemberToTeamUseCase,
-    removeMemberFromTeam
+    removeMemberFromTeamUseCase
 )
