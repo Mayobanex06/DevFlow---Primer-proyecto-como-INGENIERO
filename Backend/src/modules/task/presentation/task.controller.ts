@@ -31,7 +31,6 @@ export interface CreateTaskBody {
 export interface UpdateTaskBody {
     name?: string;
     description?: string | null;
-    projectId?: number;
 }
 
 export class TaskController {

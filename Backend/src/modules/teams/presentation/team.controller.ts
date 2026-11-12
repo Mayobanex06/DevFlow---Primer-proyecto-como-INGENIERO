@@ -9,7 +9,7 @@ import { AddMemberToTeamUseCase } from "../application/use-cases/addMember-team.
 
 export interface CreateTeamBody {
     name: string,
-    description: string
+    description: string | null
 }
 
 export interface IdParams {

@@ -1,6 +1,6 @@
 export const createProjectBodySchema = {
     type: "object",
-    required: ["name", "clientId"],
+    required: ["name", "clientId", "projectIdManager"],
     additionalProperties: false,
     properties: {
         name: {
@@ -14,6 +14,11 @@ export const createProjectBodySchema = {
         },
 
         clientId: {
+            type: "integer",
+            minimum: 1
+        },
+
+        projectId: {
             type: "integer",
             minimum: 1
         }

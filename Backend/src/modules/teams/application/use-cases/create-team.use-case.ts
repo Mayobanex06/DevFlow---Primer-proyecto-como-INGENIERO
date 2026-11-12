@@ -4,7 +4,7 @@ import { TeamRepository } from "../../domain/team.repository.js"
 
 interface CreateTeamInput {
     name: string,
-    description: string,
+    description: string | null,
 }
 export class CreateTeamUseCase {
     constructor (

@@ -10,6 +10,7 @@ import type {
 import { authorize } from "../../../shared/authorization/authorization-container.js";
 import { PermissionCode } from "../../authorization/domain/permission.js";
 import { idParamsSchema, uuidParamsSchema } from "../../../shared/http/schemas/params.schemas.js";
+import { createUserBodySchema } from "./schemas/create-user.schema.js";
 
 export async function userRoutes(
     fastify: FastifyInstance
@@ -60,6 +61,9 @@ export async function userRoutes(
     fastify.post<{ Body: CreateUserBody }>(
         "/",
         {
+            schema: {
+                body: createUserBodySchema
+            },
             preHandler: authorize(PermissionCode.USER_CREATE)
         },
         userController.create.bind(userController)
